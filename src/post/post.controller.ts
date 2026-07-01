@@ -21,7 +21,7 @@ export class PostController {
 
   @Get('/:id')
   async getPostById(@Param('id') id: string): Promise<PostModel | null> {
-    return this.postService.post({ id: Number(id) });
+    return this.postService.post({ id });
   }
   @Get('feed')
   async getPublishPost(): Promise<PostModel[]> {
@@ -61,12 +61,12 @@ export class PostController {
   @Put('publish/:id')
   async publishPost(@Param('id') id: string): Promise<PostModel> {
     return this.postService.updatePost({
-      where: { id: Number(id) },
+      where: { id },
       data: { published: true },
     });
   }
   @Delete('/:id')
   async deletePost(@Param('id') id: string): Promise<PostModel> {
-    return this.postService.deletePost({ id: Number(id) });
+    return this.postService.deletePost({ id });
   }
 }
